@@ -5,13 +5,24 @@
     <link>https://yuluo-yx.github.io/</link>
     <description>Everything Wins</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 30 Nov 2026 14:57:42 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 12:22:39 GMT</lastBuildDate>
     <atom:link href="https://yuluo-yx.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>【鼠鬚管】输入法配置</title>
+      <link>https://yuluo-yx.github.io/blogs/mac-input-config/</link>
+      <description>【鼠鬚管】输入法配置</description>
+      <pubDate>Sun, 06 Dec 2026 12:22:39 GMT</pubDate>
+      <guid isPermaLink="true">https://yuluo-yx.github.io/blogs/mac-input-config/</guid>
+      <dc:creator>yuluo</dc:creator>
+      <category>everythings</category>
+      <category>Input</category>
+      <category>鼠鬚管， Input</category>
+    </item>
     <item>
       <title>万卡集群从开始到运行起来模型需要什么？</title>
       <link>https://yuluo-yx.github.io/blogs/%E4%B8%87%E5%8D%A1%E9%9B%86%E7%BE%A4%E4%BB%8E%E5%BC%80%E5%A7%8B%E5%88%B0%E8%BF%90%E8%A1%8C%E8%B5%B7%E6%9D%A5%E6%A8%A1%E5%9E%8B%E9%9C%80%E8%A6%81%E4%BB%80%E4%B9%88%EF%BC%9F/</link>
       <description>万卡集群从开始到运行起来模型需要什么？</description>
-      <pubDate>Mon, 30 Nov 2026 14:57:42 GMT</pubDate>
+      <pubDate>Sun, 06 Dec 2026 05:41:57 GMT</pubDate>
       <guid isPermaLink="true">https://yuluo-yx.github.io/blogs/%E4%B8%87%E5%8D%A1%E9%9B%86%E7%BE%A4%E4%BB%8E%E5%BC%80%E5%A7%8B%E5%88%B0%E8%BF%90%E8%A1%8C%E8%B5%B7%E6%9D%A5%E6%A8%A1%E5%9E%8B%E9%9C%80%E8%A6%81%E4%BB%80%E4%B9%88%EF%BC%9F/</guid>
       <dc:creator>Yuluo</dc:creator>
       <category>AI-large-models</category>
@@ -320,17 +331,6 @@
       <dc:creator>yuluo</dc:creator>
       <category>everythings</category>
       <category>Java</category>
-    </item>
-    <item>
-      <title>语义模型</title>
-      <link>https://yuluo-yx.github.io/blogs/semantic-model/</link>
-      <description>语义模型</description>
-      <pubDate>Wed, 05 Nov 2025 00:21:00 GMT</pubDate>
-      <guid isPermaLink="true">https://yuluo-yx.github.io/blogs/semantic-model/</guid>
-      <dc:creator>yuluo</dc:creator>
-      <category>AI-large-models</category>
-      <category>LLM</category>
-      <category>Gateway</category>
     </item>
   </channel>
 </rss>
