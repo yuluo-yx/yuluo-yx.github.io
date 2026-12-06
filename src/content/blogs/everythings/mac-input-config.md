@@ -35,15 +35,15 @@ Rime 的词库和大多数输入法一样，都是可扩展，可学习，可自
 
 这里就要看不同用户需求，有些词库不支持特定音形。这里罗列下几个流行的词库：
 
-雾凇拼音：https://github.com/iDvel/rime-ice，作者精心调教，支持所有的全拼和双拼；也是 Rime 最早的词库；
+雾凇拼音：[rime-ice](https://github.com/iDvel/rime-ice)，作者精心调教，支持所有的全拼和双拼；也是 Rime 最早的词库；
 
 万象拼音：[https://github.com/amzxyz/rime-wanxiang](https://github.com/amzxyz/rime-wanxiang)，基于 AI 海量数据重新制作的词库；
 
 
 
-白霜拼音：https://github.com/gaboolic/rime-frost，基于雾凇词库 fork 而来，优化了字频和词频问题，长句直出效果更好；
+白霜拼音：[rime-frost](https://github.com/gaboolic/rime-frost)，基于雾凇词库 fork 而来，优化了字频和词频问题，长句直出效果更好；
 
-一个例外：薄荷拼音：https://github.com/Mintimate/oh-my-rime，全家桶集成模板，底层为万象词库，适合懒人用户。
+一个例外：薄荷拼音：[oh-my-rime](https://github.com/Mintimate/oh-my-rime)，全家桶集成模板，底层为万象词库，适合懒人用户。
 
 ### Rime 插件
 

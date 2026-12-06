@@ -147,11 +147,11 @@ const TableOfContents = ({ content }: TableOfContentsProps) => {
 
     return (
       <li key={item.id}>
-        <div className="flex items-center">
+        <div className="flex min-w-0 items-start">
           {hasChildren && (
             <button
               onClick={() => toggleExpand(item.id)}
-              className="mr-1 p-0.5 hover:bg-light-bg-secondary dark:hover:bg-dark-bg-secondary rounded transition-colors"
+              className="mr-1 mt-1 shrink-0 p-0.5 hover:bg-light-bg-secondary dark:hover:bg-dark-bg-secondary rounded transition-colors"
             >
               {isExpanded ? (
                 <FiChevronDown className="w-3 h-3 text-light-secondary dark:text-dark-secondary" />
@@ -160,10 +160,10 @@ const TableOfContents = ({ content }: TableOfContentsProps) => {
               )}
             </button>
           )}
-          {!hasChildren && <span className="w-4" />}
+          {!hasChildren && <span className="w-4 shrink-0" />}
           <button
             onClick={() => scrollToHeading(item.id)}
-            className={`text-left flex-1 py-1 transition-colors hover:text-blue-600 dark:hover:text-blue-400 ${
+            className={`min-w-0 flex-1 break-all py-1 text-left transition-colors hover:text-blue-600 dark:hover:text-blue-400 ${
               activeId === item.id
                 ? 'text-blue-600 dark:text-blue-400 font-medium'
                 : 'text-light-secondary dark:text-dark-secondary'

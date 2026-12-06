@@ -1,88 +1,55 @@
-import { useState, useEffect } from 'react';
+import type { ReactNode } from 'react';
 import { FiExternalLink } from 'react-icons/fi';
 
 interface SmartLinkProps {
   href?: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
 }
 
-// 缓存已获取的标题，避免重复请求
-const titleCache = new Map<string, string>();
+const getLinkTitle = (href: string): string => {
+  try {
+    const url = new URL(href);
+    const domain = url.hostname.replace(/^www\./, '');
+    const lastPart = url.pathname.split('/').filter(Boolean).at(-1);
+    if (!lastPart) return domain;
 
-export default function SmartLink({ href, children }: SmartLinkProps) {
-  const [title, setTitle] = useState<string>('');
-  const [loading, setLoading] = useState(false);
-
-  // 判断 children 是否就是 URL（用户直接粘贴 URL）
-  const childText = typeof children === 'string' ? children : '';
-  const isPlainUrl = childText === href || (childText.startsWith('http://') || childText.startsWith('https://'));
-
-  useEffect(() => {
-    if (!href || !isPlainUrl) return;
-
-    // 检查缓存
-    if (titleCache.has(href)) {
-      setTitle(titleCache.get(href) || '');
-      return;
+    let decodedPart = lastPart;
+    try {
+      // 只解码展示文本，保留原始 href，避免改变链接目标。
+      decodedPart = decodeURIComponent(lastPart);
+    } catch {
+      // 编码不完整时保留原始路径片段，确保链接仍可渲染。
     }
 
-    const fetchTitle = async () => {
-      setLoading(true);
-      try {
-        // 方案1：尝试从 URL 提取有意义的文本
-        const url = new URL(href);
-        const domain = url.hostname.replace('www.', '');
-        
-        // 尝试从路径提取标题
-        const pathParts = url.pathname.split('/').filter(Boolean);
-        const lastPart = pathParts[pathParts.length - 1];
-        const readableTitle = lastPart
-          ? lastPart
-              .replace(/[-_]/g, ' ')
-              .replace(/\.(html|htm|php|asp|aspx)$/, '')
-              .split(' ')
-              .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-              .join(' ')
-          : domain;
+    const readableTitle = decodedPart
+      .replace(/[-_]/g, ' ')
+      .replace(/\.(html|htm|php|asp|aspx)$/, '')
+      .split(' ')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
 
-        // 使用域名 + 路径作为标题
-        const fallbackTitle = pathParts.length > 0 
-          ? `${readableTitle} - ${domain}`
-          : domain;
+    return `${readableTitle} - ${domain}`;
+  } catch {
+    return href;
+  }
+};
 
-        setTitle(fallbackTitle);
-        titleCache.set(href, fallbackTitle);
-
-        // 方案2：尝试使用 LinkPreview API (可选)
-        // 注意：这需要一个后端服务或使用第三方 API
-        // 由于 CORS 限制，直接从客户端获取大多数网站的内容会失败
-        
-      } catch (error) {
-        console.error('Failed to fetch title for:', href, error);
-        setTitle(href);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchTitle();
-  }, [href, isPlainUrl]);
-
-  // 如果不是纯 URL，使用原始 children
-  const displayText = isPlainUrl && title ? title : children;
+export default function SmartLink({ href, children }: SmartLinkProps) {
+  const childText = typeof children === 'string' ? children : '';
+  const isPlainUrl = childText === href || childText.startsWith('http://') || childText.startsWith('https://');
+  // 标题仅由当前属性计算，避免切换链接时短暂显示旧标题。
+  const displayText = href && isPlainUrl ? getLinkTitle(href) : children;
 
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-primary hover:underline inline-flex items-center gap-1 group"
+      className="text-primary hover:underline [overflow-wrap:anywhere] group"
       title={href}
     >
-      <span className={loading ? 'animate-pulse' : ''}>
-        {displayText}
-      </span>
-      <FiExternalLink className="w-3 h-3 opacity-50 group-hover:opacity-100 transition-opacity flex-shrink-0" />
+      {displayText}
+      <FiExternalLink className="ml-1 inline-block w-3 h-3 opacity-50 group-hover:opacity-100 transition-opacity" />
     </a>
   );
 }

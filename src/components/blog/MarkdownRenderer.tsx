@@ -74,7 +74,7 @@ function remarkContainerDirective() {
 
 export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
   return (
-    <div className="prose prose-slate dark:prose-invert max-w-none
+    <div className="prose prose-slate dark:prose-invert max-w-none [overflow-wrap:anywhere]
       prose-headings:font-bold prose-headings:tracking-tight
       prose-h1:text-4xl prose-h1:mt-8 prose-h1:mb-6
       prose-h2:text-3xl prose-h2:mt-8 prose-h2:mb-4

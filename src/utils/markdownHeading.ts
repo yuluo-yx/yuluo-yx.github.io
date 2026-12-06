@@ -8,6 +8,33 @@ export const getMarkdownHeadingText = (markdown: string): string => {
   let index = 0;
 
   while (index < markdown.length) {
+    // 代码片段只保留可见内容，其中的链接语法按普通文本处理。
+    if (markdown[index] === '`') {
+      const delimiter = markdown.slice(index).match(/^`+/)![0];
+      const contentStart = index + delimiter.length;
+      let closingIndex = markdown.indexOf(delimiter, contentStart);
+
+      while (closingIndex !== -1) {
+        if (markdown[closingIndex - 1] !== '`' && markdown[closingIndex + delimiter.length] !== '`') {
+          let code = markdown.slice(contentStart, closingIndex).replace(/\r\n?|\n/g, ' ');
+          if (code.startsWith(' ') && code.endsWith(' ') && code.trim()) {
+            code = code.slice(1, -1);
+          }
+          text += code;
+          index = closingIndex + delimiter.length;
+          break;
+        }
+        closingIndex = markdown.indexOf(delimiter, closingIndex + 1);
+      }
+
+      if (closingIndex !== -1) {
+        continue;
+      }
+      text += delimiter;
+      index = contentStart;
+      continue;
+    }
+
     const linkStart = markdown[index] === '['
       ? index
       : markdown[index] === '!' && markdown[index + 1] === '['

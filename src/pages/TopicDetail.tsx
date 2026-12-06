@@ -153,16 +153,16 @@ const TopicDetail = () => {
           </header>
 
           {/* 文章内容和目录 */}
-          <div className="grid grid-cols-1 lg:grid-cols-[250px_1fr] gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)] gap-12">
             {/* 目录 */}
-            <aside className="hidden lg:block">
+            <aside className="hidden min-w-0 lg:block">
               <div className="sticky top-24">
                 <TableOfContents content={currentArticle.content || ''} />
               </div>
             </aside>
 
             {/* 主要内容 */}
-            <div className="prose prose-lg dark:prose-invert max-w-none">
+            <div className="min-w-0 prose prose-lg dark:prose-invert max-w-none">
               <MarkdownRenderer content={currentArticle.content || ''} />
             </div>
           </div>

@@ -121,9 +121,9 @@ const BlogDetail = () => {
         </header>
 
         {/* 文章内容区域 */}
-        <div className="lg:grid lg:grid-cols-[250px_1fr] lg:gap-12">
+        <div className="lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12">
           {/* 侧边栏 - 目录（桌面端，左侧） */}
-          <aside className="hidden lg:block order-first">
+          <aside className="hidden min-w-0 lg:block order-first">
             <div className="sticky top-24">
               <TableOfContents content={post.content} />
             </div>
