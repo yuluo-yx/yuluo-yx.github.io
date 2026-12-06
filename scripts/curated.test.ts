@@ -6,10 +6,16 @@ import type { CuratedPick } from '../src/types/curated';
 const defaults = { category: 'all', status: 'all', source: 'all', query: '' };
 const reviewed: CuratedPick = { ...curatedPicks[0], id: 'tested-device', status: 'verified', tested: true, source_platform: 'V2EX', used_duration: '4 months', my_review: 'Reliable keyboard', my_cons: 'Heavy for travel', product_url: 'https://example.com/product', updated_date: '2026-12-07' };
 
-test('seed preserves all 36 collected items with no fabricated reviews', () => {
+test('seed preserves all 36 collected items with the recorded personal review', () => {
   assert.equal(curatedPicks.length, 36);
   assert.deepEqual(curatedPicks.reduce<Record<string, number>>((counts, item) => { counts[item.category] = (counts[item.category] ?? 0) + 1; return counts; }, {}), { electronics: 8, living: 10, food: 6, style: 8, books: 4 });
-  assert.ok(curatedPicks.every(item => !item.tested && item.status === 'untested' && item.my_review === undefined && item.product_url === undefined));
+  const personallyTested = curatedPicks.filter(item => item.tested);
+  assert.equal(personallyTested.length, 1);
+  assert.equal(personallyTested[0].id, 'zeiss-cleaning-wipes');
+  assert.equal(personallyTested[0].status, 'verified');
+  assert.equal(personallyTested[0].my_review, '我用过，感觉非常不错。');
+  assert.ok(curatedPicks.filter(item => !item.tested).every(item => item.status === 'untested' && item.my_review === undefined));
+  assert.ok(curatedPicks.every(item => item.product_url === undefined));
   assert.ok(curatedPicks.every(item => item.source_url === 'https://x.com/hitw93/status/2128776228471767417?a=iUgYz6OHnrZx0mf_ON0&s=46'));
 });
 
@@ -17,7 +23,7 @@ test('filters compose category, status, source and case-insensitive search terms
   assert.equal(filterCuratedPicks(curatedPicks, defaults).length, 36);
   assert.equal(filterCuratedPicks(curatedPicks, { ...defaults, category: 'books' }).length, 4);
   assert.equal(filterCuratedPicks(curatedPicks, { ...defaults, category: 'electronics', query: ' apple  手机 ' })[0].id, 'iphone-air');
-  assert.equal(filterCuratedPicks(curatedPicks, { ...defaults, status: 'verified' }).length, 0);
+  assert.deepEqual(filterCuratedPicks(curatedPicks, { ...defaults, status: 'verified' }).map(item => item.id), ['zeiss-cleaning-wipes']);
   assert.equal(filterCuratedPicks(curatedPicks, { ...defaults, source: 'V2EX' }).length, 0);
   assert.equal(filterCuratedPicks(curatedPicks, { ...defaults, query: 'no-such-product' }).length, 0);
   assert.equal(filterCuratedPicks([reviewed], { ...defaults, category: 'electronics', status: 'verified', source: 'V2EX', query: 'keyboard heavy' }).length, 1);

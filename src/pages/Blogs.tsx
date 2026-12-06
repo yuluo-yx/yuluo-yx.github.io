@@ -7,10 +7,10 @@ import {
   FiGrid,
   FiList,
   FiSearch,
-  FiX,
   FiChevronLeft,
   FiChevronRight,
   FiRotateCcw,
+  FiChevronDown,
 } from 'react-icons/fi';
 import DateInfo from '../components/common/DateInfo';
 import { loadAllBlogs } from '../utils/blogLoader';
@@ -28,6 +28,10 @@ export default function Blogs() {
   const [isLoading, setIsLoading] = useState(true);
   const [selectedTag, setSelectedTag] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [tagSearchQuery, setTagSearchQuery] = useState('');
+  const [isTagFilterOpen, setIsTagFilterOpen] = useState(false);
+  const tagFilterRef = useRef<HTMLDivElement>(null);
+  const tagSearchRef = useRef<HTMLInputElement>(null);
   const [layoutMode, setLayoutMode] = useState<LayoutMode>(() => {
     const saved = localStorage.getItem('blog_layout_mode');
     return saved === 'timeline' || saved === 'card' ? saved : 'card';
@@ -63,11 +67,54 @@ export default function Blogs() {
     localStorage.setItem('blog_layout_mode', mode);
   };
 
-  // 提取所有标签列表
-  const allTags = useMemo(() => {
-    const tags = new Set(allPosts.flatMap((post) => post.tags));
-    return ['All', ...Array.from(tags)];
+  // Collect tags and article counts for the filter.
+  const tagCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    allPosts.forEach((post) => {
+      new Set(post.tags).forEach((tag) => {
+        counts.set(tag, (counts.get(tag) ?? 0) + 1);
+      });
+    });
+    return counts;
   }, [allPosts]);
+
+  const visibleTags = useMemo(() => {
+    const query = tagSearchQuery.trim().toLocaleLowerCase();
+    return Array.from(tagCounts.keys())
+      .filter((tag) => tag.toLocaleLowerCase().includes(query))
+      .sort((a, b) => a.localeCompare(b));
+  }, [tagCounts, tagSearchQuery]);
+
+  // Keep the popup within the search bar interaction and support Escape.
+  useEffect(() => {
+    if (!isTagFilterOpen) return;
+
+    tagSearchRef.current?.focus();
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!tagFilterRef.current?.contains(event.target as Node)) {
+        setIsTagFilterOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsTagFilterOpen(false);
+        tagFilterRef.current?.querySelector<HTMLButtonElement>('[aria-expanded]')?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isTagFilterOpen]);
+
+  const selectTag = (tag: string) => {
+    setSelectedTag(tag);
+    setIsTagFilterOpen(false);
+    setTagSearchQuery('');
+    tagFilterRef.current?.querySelector<HTMLButtonElement>('[aria-expanded]')?.focus();
+  };
 
   // 标签改变或搜索改变时重置页码
   useEffect(() => {
@@ -214,75 +261,114 @@ export default function Blogs() {
           </div>
         </section>
 
-        {/* 标签与搜索栏（两种模式均可筛选，彻底修复原先卡片模式无法筛选的缺陷） */}
+        {/* Search and tag filters shared by both layouts. */}
         <section className="sticky top-16 z-30 bg-light-bg/95 dark:bg-dark-bg/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 shadow-sm">
-          <div className="container mx-auto px-6 py-4">
-            <div className="max-w-5xl mx-auto space-y-3">
-              {/* 搜索框与状态 */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <div className="relative flex-1 max-w-md">
+          <div className="container mx-auto px-6 py-3">
+            <div className="max-w-5xl mx-auto flex flex-wrap items-center gap-x-4 gap-y-2">
+              <div className="flex w-full sm:w-auto sm:flex-1 items-center gap-2 min-w-0">
+                <div className="relative min-w-0 flex-1 max-w-md">
                   <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary pointer-events-none" />
                   <input
-                    type="text"
+                    type="search"
+                    aria-label="搜索文章"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="搜索文章标题、内容或标签..."
-                    className="w-full pl-9 pr-8 py-1.5 rounded-lg text-sm bg-light-bg-secondary dark:bg-dark-bg-secondary border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-primary text-light-text dark:text-dark-text"
+                    className="w-full pl-9 pr-3 py-2 rounded-lg text-sm bg-light-bg-secondary dark:bg-dark-bg-secondary border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-primary text-light-text dark:text-dark-text"
                   />
-                  {searchQuery && (
-                    <button
-                      onClick={() => setSearchQuery('')}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-light-text dark:hover:text-dark-text"
-                    >
-                      <FiX className="w-3.5 h-3.5" />
-                    </button>
-                  )}
                 </div>
 
-                {/* 计数指示 */}
-                <div className="text-xs text-light-text-secondary dark:text-dark-text-secondary flex items-center justify-between sm:justify-end gap-3">
-                  <span>
-                    共 <span className="font-semibold text-primary">{filteredPosts.length}</span> 篇文章
-                    {allPosts.length !== filteredPosts.length && (
-                      <span className="opacity-75">（总计 {allPosts.length} 篇）</span>
-                    )}
-                  </span>
-                  {(selectedTag !== 'All' || searchQuery) && (
-                    <button
-                      onClick={() => {
-                        setSelectedTag('All');
-                        setSearchQuery('');
-                      }}
-                      className="inline-flex items-center gap-1 text-primary hover:underline text-xs"
+                <div ref={tagFilterRef} className="relative shrink-0">
+                  <button
+                    type="button"
+                    aria-expanded={isTagFilterOpen}
+                    aria-controls={isTagFilterOpen ? 'blog-tag-filter' : undefined}
+                    onClick={() => {
+                      setTagSearchQuery('');
+                      setIsTagFilterOpen((open) => !open);
+                    }}
+                    className={`inline-flex max-w-[10rem] items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                      selectedTag !== 'All'
+                        ? 'border-primary bg-primary/10 text-primary'
+                        : 'border-gray-300 dark:border-gray-700 text-light-text-secondary dark:text-dark-text-secondary hover:border-primary hover:text-primary'
+                    }`}
+                  >
+                    <FiTag className="h-4 w-4 shrink-0" />
+                    <span className="truncate">{selectedTag === 'All' ? '标签筛选' : selectedTag}</span>
+                    <FiChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${isTagFilterOpen ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {isTagFilterOpen && (
+                    <div
+                      id="blog-tag-filter"
+                      className="absolute right-0 top-full z-40 mt-2 w-[min(22rem,calc(100vw-3rem))] overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-light-bg dark:bg-dark-bg shadow-xl"
                     >
-                      <FiRotateCcw className="w-3 h-3" />
-                      重置筛选
-                    </button>
+                      <div className="border-b border-gray-200 dark:border-gray-700 p-3">
+                        <label htmlFor="blog-tag-search" className="block mb-2 text-xs font-medium text-light-text-secondary dark:text-dark-text-secondary">
+                          按标签筛选
+                        </label>
+                        <input
+                          id="blog-tag-search"
+                          ref={tagSearchRef}
+                          type="search"
+                          value={tagSearchQuery}
+                          onChange={(e) => setTagSearchQuery(e.target.value)}
+                          placeholder="查找标签..."
+                          className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-light-bg-secondary dark:bg-dark-bg-secondary px-3 py-2 text-sm text-light-text dark:text-dark-text focus:outline-none focus:border-primary"
+                        />
+                      </div>
+                      <div className="max-h-64 overflow-y-auto p-2">
+                        {!tagSearchQuery.trim() && (
+                          <button
+                            type="button"
+                            onClick={() => selectTag('All')}
+                            className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${selectedTag === 'All' ? 'bg-primary/10 text-primary' : 'text-light-text dark:text-dark-text hover:bg-gray-100 dark:hover:bg-gray-800'}`}
+                          >
+                            <span>全部标签</span>
+                            <span className="text-xs opacity-70">{allPosts.length}</span>
+                          </button>
+                        )}
+                        {visibleTags.map((tag) => (
+                          <button
+                            key={tag}
+                            type="button"
+                            onClick={() => selectTag(tag)}
+                            className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors ${selectedTag === tag ? 'bg-primary/10 text-primary' : 'text-light-text dark:text-dark-text hover:bg-gray-100 dark:hover:bg-gray-800'}`}
+                          >
+                            <span className="min-w-0 break-words">{tag}</span>
+                            <span className="shrink-0 text-xs opacity-70">{tagCounts.get(tag)}</span>
+                          </button>
+                        ))}
+                        {visibleTags.length === 0 && (
+                          <p className="px-3 py-5 text-center text-sm text-light-text-secondary dark:text-dark-text-secondary">没有匹配的标签</p>
+                        )}
+                      </div>
+                    </div>
                   )}
                 </div>
               </div>
 
-              {/* 标签列表 */}
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <FiTag className="w-4 h-4 text-light-text-secondary dark:text-dark-text-secondary flex-shrink-0" />
-                <span className="text-xs font-medium text-light-text-secondary dark:text-dark-text-secondary mr-1">
-                  标签:
+              <div className="ml-auto flex w-full sm:w-auto items-center justify-end gap-3 text-xs text-light-text-secondary dark:text-dark-text-secondary">
+                <span>
+                  共 <span className="font-semibold text-primary">{filteredPosts.length}</span> 篇文章
+                  {allPosts.length !== filteredPosts.length && (
+                    <span className="opacity-75">（总计 {allPosts.length} 篇）</span>
+                  )}
                 </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {allTags.map((tag) => (
-                    <button
-                      key={tag}
-                      onClick={() => setSelectedTag(tag)}
-                      className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
-                        selectedTag === tag
-                          ? 'bg-primary text-white shadow-sm'
-                          : 'border border-gray-300 dark:border-gray-700 hover:border-primary dark:hover:border-primary text-light-text-secondary dark:text-dark-text-secondary'
-                      }`}
-                    >
-                      {tag}
-                    </button>
-                  ))}
-                </div>
+                {(selectedTag !== 'All' || searchQuery) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedTag('All');
+                      setSearchQuery('');
+                      setTagSearchQuery('');
+                    }}
+                    className="inline-flex items-center gap-1 text-primary hover:underline"
+                  >
+                    <FiRotateCcw className="w-3 h-3" />
+                    重置筛选
+                  </button>
+                )}
               </div>
             </div>
           </div>

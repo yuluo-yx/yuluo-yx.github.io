@@ -75,7 +75,10 @@ function PageAgentEntry() {
     : `请先配置: ${missingConfigKeys.join(', ')}`;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div
+      className="fixed right-6 z-50"
+      style={{ bottom: 'calc(1.5rem + var(--footer-visible-height, 0px))' }}
+    >
       <button
         type="button"
         title={title}

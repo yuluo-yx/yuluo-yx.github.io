@@ -1,2 +1,6 @@
 /* App specific styles */
 
+html[data-mobile-footer-visible] .scroll-to-top {
+  visibility: hidden;
+}
+
