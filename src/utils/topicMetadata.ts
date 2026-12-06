@@ -45,4 +45,3 @@ export const TOPIC_CONFIGS: Record<string, { name: string; description: string; 
     priority: 80,
   },
 };
-
