@@ -16,13 +16,16 @@
       <dc:creator>yuluo</dc:creator>
       <category>everythings</category>
       <category>Input</category>
-      <category>鼠鬚管， Input</category>
+      <category>Rime</category>
+      <category>Squirrel</category>
+      <category>macOS</category>
+      <category>鼠鬚管</category>
     </item>
     <item>
       <title>万卡集群从开始到运行起来模型需要什么？</title>
       <link>https://yuluo-yx.github.io/blogs/%E4%B8%87%E5%8D%A1%E9%9B%86%E7%BE%A4%E4%BB%8E%E5%BC%80%E5%A7%8B%E5%88%B0%E8%BF%90%E8%A1%8C%E8%B5%B7%E6%9D%A5%E6%A8%A1%E5%9E%8B%E9%9C%80%E8%A6%81%E4%BB%80%E4%B9%88%EF%BC%9F/</link>
       <description>万卡集群从开始到运行起来模型需要什么？</description>
-      <pubDate>Sun, 06 Dec 2026 05:41:57 GMT</pubDate>
+      <pubDate>Sun, 06 Dec 2026 08:24:45 GMT</pubDate>
       <guid isPermaLink="true">https://yuluo-yx.github.io/blogs/%E4%B8%87%E5%8D%A1%E9%9B%86%E7%BE%A4%E4%BB%8E%E5%BC%80%E5%A7%8B%E5%88%B0%E8%BF%90%E8%A1%8C%E8%B5%B7%E6%9D%A5%E6%A8%A1%E5%9E%8B%E9%9C%80%E8%A6%81%E4%BB%80%E4%B9%88%EF%BC%9F/</guid>
       <dc:creator>Yuluo</dc:creator>
       <category>AI-large-models</category>
@@ -37,8 +40,8 @@
       <category>everythings</category>
       <category>Markdown</category>
       <category>Mory</category>
-      <category>Typo</category>
       <category>Desktop App</category>
+      <category>Typo</category>
     </item>
     <item>
       <title>Apache Java 项目版本发布指南</title>
@@ -65,7 +68,6 @@
       <dc:creator>yuluo</dc:creator>
       <category>AI-large-models</category>
       <category>LLM</category>
-      <category>AI Conding</category>
       <category>AI Coding</category>
     </item>
     <item>
@@ -110,6 +112,8 @@
       <dc:creator>yuluo</dc:creator>
       <category>essay</category>
       <category>Blog</category>
+      <category>Personal</category>
+      <category>Career</category>
     </item>
     <item>
       <title>郑州生活记事</title>
@@ -120,6 +124,7 @@
       <dc:creator>yuluo</dc:creator>
       <category>essay</category>
       <category>Blog</category>
+      <category>Personal</category>
     </item>
     <item>
       <title>HTTP 1.0、1.1、2 &amp; 3</title>
@@ -130,6 +135,7 @@
       <dc:creator>yuluo</dc:creator>
       <category>infra</category>
       <category>Infra</category>
+      <category>HTTP</category>
     </item>
     <item>
       <title>go GMP</title>
@@ -149,8 +155,7 @@
       <guid isPermaLink="true">https://yuluo-yx.github.io/blogs/opensource-git-operation-record/</guid>
       <dc:creator>yuluo</dc:creator>
       <category>everythings</category>
-      <category>Github. Git</category>
-      <category>Github</category>
+      <category>GitHub</category>
       <category>Git</category>
     </item>
     <item>
@@ -161,7 +166,9 @@
       <guid isPermaLink="true">https://yuluo-yx.github.io/blogs/deepseek-tui/</guid>
       <dc:creator>yuluo</dc:creator>
       <category>AI-large-models</category>
-      <category>Deepseek-TUI</category>
+      <category>DeepSeek TUI</category>
+      <category>AI Coding</category>
+      <category>DeepSeek</category>
     </item>
     <item>
       <title>线上 Debug Go 程序</title>
@@ -181,7 +188,9 @@
       <guid isPermaLink="true">https://yuluo-yx.github.io/blogs/fish/</guid>
       <dc:creator>yuluo</dc:creator>
       <category>everythings</category>
-      <category>Fish</category>
+      <category>fish</category>
+      <category>Shell</category>
+      <category>macOS</category>
     </item>
     <item>
       <title>Typo Tools</title>
@@ -192,6 +201,8 @@
       <dc:creator>yuluo</dc:creator>
       <category>everythings</category>
       <category>Typo</category>
+      <category>Go</category>
+      <category>Shell</category>
     </item>
     <item>
       <title>Codex 安装和配置</title>
@@ -202,6 +213,7 @@
       <dc:creator>yuluo</dc:creator>
       <category>AI-large-models</category>
       <category>Codex</category>
+      <category>AI Coding</category>
     </item>
     <item>
       <title>关于相机与摄影～</title>
@@ -212,6 +224,7 @@
       <dc:creator>yuluo</dc:creator>
       <category>camera</category>
       <category>Camera</category>
+      <category>Photography</category>
     </item>
     <item>
       <title>Mac Ghostty Terminal 配置</title>
@@ -222,7 +235,8 @@
       <dc:creator>yuluo</dc:creator>
       <category>AI-large-models</category>
       <category>Ghostty</category>
-      <category>Mac</category>
+      <category>macOS</category>
+      <category>Terminal</category>
     </item>
     <item>
       <title>让 Claude Code 更好用</title>
@@ -232,8 +246,9 @@
       <guid isPermaLink="true">https://yuluo-yx.github.io/blogs/claude-code/</guid>
       <dc:creator>yuluo</dc:creator>
       <category>AI-large-models</category>
-      <category>CC</category>
-      <category>Skills</category>
+      <category>Claude Code</category>
+      <category>Agent Skills</category>
+      <category>AI Coding</category>
     </item>
     <item>
       <title>Java Reactor</title>
@@ -244,6 +259,8 @@
       <dc:creator>yuluo</dc:creator>
       <category>java-and-go</category>
       <category>Java</category>
+      <category>Project Reactor</category>
+      <category>Reactive Programming</category>
     </item>
     <item>
       <title>2025 年终总结</title>
@@ -254,6 +271,8 @@
       <dc:creator>yuluo</dc:creator>
       <category>year-end-summary</category>
       <category>Blog</category>
+      <category>Personal</category>
+      <category>Year in Review</category>
     </item>
     <item>
       <title>Mac Mini 用 Wine 运行 Windows 经典游戏</title>
@@ -264,7 +283,7 @@
       <dc:creator>yuluo</dc:creator>
       <category>AI-large-models</category>
       <category>Wine</category>
-      <category>Mac</category>
+      <category>macOS</category>
     </item>
     <item>
       <title>Go LLM 开发</title>
@@ -275,7 +294,6 @@
       <dc:creator>yuluo</dc:creator>
       <category>AI-large-models</category>
       <category>LLM</category>
-      <category>GO</category>
       <category>Go</category>
     </item>
     <item>
@@ -287,7 +305,7 @@
       <dc:creator>yuluo</dc:creator>
       <category>AI-large-models</category>
       <category>LLM</category>
-      <category>Skills</category>
+      <category>Agent Skills</category>
     </item>
     <item>
       <title>Prompt 工程--“骗出” System Prompt</title>
@@ -310,6 +328,9 @@
       <category>everythings</category>
       <category>Blog</category>
       <category>AI</category>
+      <category>AI Coding</category>
+      <category>Vite</category>
+      <category>GitHub Pages</category>
     </item>
     <item>
       <title>Github 账号惊魂</title>
