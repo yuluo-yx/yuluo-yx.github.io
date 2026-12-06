@@ -3,7 +3,7 @@ slug: java-reactor
 title: Java Reactor
 date: 2026-02-07 15:51:00
 authors: yuluo
-tags: [Java]
+tags: [Java, Project Reactor, Reactive Programming]
 keywords: [Java]
 ---
 

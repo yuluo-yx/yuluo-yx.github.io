@@ -4,8 +4,8 @@ slug: /LLMs-AI-llms-what-token
 title: 大模型专栏--什么是大模型 Token
 date: 2025-03-02 15:58:30
 authors: yuluo
-tags: [AI, LLMs, dev framework]
-keywords: [AI, LLMs, dev framework]
+tags: [AI, LLM, Token, Tokenizer]
+keywords: [AI, LLM, Development Frameworks]
 ---
 
 <!-- truncate -->

@@ -4,8 +4,8 @@ slug: /design-pattern/principle/demeter
 title: 5. 迪米特法则（最少知识原则）（Demeter Principle）
 date: 2025-09-14 17:52:00
 authors: yuluo
-tags: ['Design-Pattern', 'Design-Principle']
-keywords: ['Design-Pattern', 'Design-Principle']
+tags: [Design Patterns, Design Principles]
+keywords: [Design Patterns, Design Principles]
 ---
 
 迪米特法则，又称为最少知识原则。是指一个对象应该对其他对象有尽可能少的了解。这意味着一个类应该只与直接的朋友（即与其直接相关的对象）进行交互，而不应该与“陌生人”进行交互，从而降低类之间的耦合度，提高系统的可维护性和可复用性。

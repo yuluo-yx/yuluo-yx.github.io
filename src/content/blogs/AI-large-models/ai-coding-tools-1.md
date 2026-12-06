@@ -3,7 +3,7 @@ slug: ai-coding-1
 title: Vibe Coding 一阶段总结
 date: 2026-09-023 23:01:00
 authors: yuluo
-tags: [LLM, AI Conding]
+tags: [LLM, AI Coding]
 keywords: [LLM, AI Coding]
 ---
 

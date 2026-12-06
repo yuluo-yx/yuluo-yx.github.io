@@ -3,7 +3,7 @@ slug: gemini-fullstack-langgraph-quickstart
 title: 谷歌开源 gemini-fullstack-langgraph-quickstart 体验
 date: 2025-06-13 23:34:54
 authors: yuluo
-tags: [LLM, Gemini]
+tags: [LLM, Gemini, LangGraph]
 keywords: [LLM, Gemini]
 ---
 

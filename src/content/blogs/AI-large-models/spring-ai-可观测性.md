@@ -3,7 +3,7 @@ slug: spring-ai-alibaba-observations
 title: Spring AI 可观测性
 date: 2025-03-30 13:07:00
 authors: yuluo
-tags: [LLM, Java, OpenTelemetry, Zipkin, Grafana]
+tags: [LLM, Java, OpenTelemetry, Zipkin, Grafana, Spring AI, Observability]
 keywords: [LLM, Java, OpenTelemetry, Zipkin, Grafana, Prometheus]
 image: /img/ai/observations/image-20250604212605930.png
 ---

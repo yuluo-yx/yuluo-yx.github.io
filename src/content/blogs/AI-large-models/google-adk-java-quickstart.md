@@ -3,7 +3,7 @@ slug: google-adk-java-quickstart
 title: Google ADK Java QuickStart
 date: 2025-06-27 23:34:54
 authors: yuluo
-tags: [LLM, Java, Gemini]
+tags: [LLM, Java, Gemini, Google ADK]
 keywords: [LLM, Java, Gemini]
 ---
 

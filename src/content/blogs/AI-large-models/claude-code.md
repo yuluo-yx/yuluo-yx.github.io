@@ -3,8 +3,8 @@ slug: claude-code
 title: 让 Claude Code 更好用
 date: 2026-03-07 23:34:54
 authors: yuluo
-tags: [CC, Skills]
-keywords: [CC, Skills]
+tags: [Claude Code, Agent Skills, AI Coding]
+keywords: [Claude Code, Agent Skills]
 ---
 
 Vibe Coding，探索下怎么配置 Claude Code 会变得更好用一些！

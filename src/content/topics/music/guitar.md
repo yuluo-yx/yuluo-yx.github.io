@@ -4,7 +4,7 @@ slug: /guitar
 title: 吉他选择指南
 date: 2026-03-05 21:47:00
 authors: yuluo
-tags: ["吉他", "音乐"]
+tags: [Guitar, Music]
 keywords: ["吉他", "音乐"]
 ---
 

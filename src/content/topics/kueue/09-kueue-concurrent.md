@@ -5,7 +5,7 @@ title: Kueue Concurrent Admission 并发准入
 description: 解析 Kueue Concurrent Admission 的 Parent/Variant Workload 模型、并发配额试探、迁移策略与生命周期。
 date: 2026-09-01
 authors: yuluo
-tags: [Kueue, Kubernetes, 云原生, 源码分析]
+tags: [Kueue, Kubernetes, Cloud Native, Source Code Analysis]
 keywords: [Kueue, ConcurrentAdmission, WorkloadVariant, Admission, Flavor]
 ---
 

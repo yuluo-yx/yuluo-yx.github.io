@@ -3,8 +3,8 @@ slug: agent-skills
 title: Agent Skills
 date: 2026-01-13 23:34:54
 authors: yuluo
-tags: [LLM, Skills]
-keywords: [LLM, Skills]
+tags: [LLM, Agent Skills]
+keywords: [LLM, Agent Skills]
 image: /img/ai/skills.png
 ---
 

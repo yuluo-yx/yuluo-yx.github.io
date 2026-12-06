@@ -4,8 +4,8 @@ slug: /design-pattern/factory
 title: 02 工厂模式（Factory Design Pattern）
 date: 2025-07-20 17:52:00
 authors: yuluo
-tags: ['Design-Pattern', Golang, Java]
-keywords: ['Design-Pattern', Golang, Java]
+tags: [Design Patterns, Go, Java]
+keywords: [Design Patterns, Go, Java]
 ---
 
 在面向对象编程种，任何事物都是一个对象。一般在 Java 中会通过 new 关键字来创建对象实例。

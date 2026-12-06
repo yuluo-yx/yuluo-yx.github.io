@@ -13,6 +13,7 @@ import TopicDetail from './pages/TopicDetail';
 import Gallery from './pages/Gallery';
 import Links from './pages/Links';
 import Resume from './pages/Resume';
+import Radar from './pages/Radar';
 import NotFound from './pages/NotFound';
 import PageAgentEntry from './components/common/PageAgentEntry';
 import './App.css';
@@ -29,6 +30,7 @@ function AnimatedRoutes() {
         <Route path="/projects" element={<Projects />} />
         <Route path="/topics" element={<Topics />} />
         <Route path="/topics/*" element={<TopicDetail />} />
+        <Route path="/radar" element={<Radar />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/links" element={<Links />} />
         <Route path="/link" element={<Navigate to="/links" replace />} />

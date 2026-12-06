@@ -3,7 +3,7 @@ slug: typo
 title: Typo Tools
 date: 2026-03-23 23:34:54
 authors: yuluo
-tags: [Typo]
+tags: [Typo, Go, Shell]
 keywords: [Typo]
 image: /img/typo/shows.png
 ---

@@ -5,7 +5,7 @@ title: Kueue？
 description: 认识 Kueue 的定位、核心概念、工作流程，以及它与 Kubernetes 调度器的关系。
 date: 2026-08-08
 authors: yuluo
-tags: [Kueue, Kubernetes, 云原生, 作业调度]
+tags: [Kueue, Kubernetes, Cloud Native, Job Scheduling]
 keywords: [Kueue, Kubernetes, Job Queueing, Workload, ClusterQueue, LocalQueue]
 ---
 

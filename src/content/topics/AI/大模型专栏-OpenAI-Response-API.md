@@ -4,8 +4,8 @@ slug: /openai-response-api
 title: 大模型专栏-什么是 OpenAI Responses API
 date: 2026-08-09 15:58:30
 authors: yuluo
-tags: [AI, LLMs]
-keywords: [AI, LLMs]
+tags: [AI, LLM, OpenAI, Responses API]
+keywords: [AI, LLM]
 image: /img/ai/model-api/images.jpeg
 ---
 

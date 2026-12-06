@@ -4,8 +4,8 @@ slug: /design-pattern/adapter
 title: 08 适配器模式（Adapter Design Pattern）
 date: 2025-09-14 17:52:00
 authors: yuluo
-tags: ['Design-Pattern', Golang, Java]
-keywords: ['Design-Pattern', Golang, Java]
+tags: [Design Patterns, Go, Java]
+keywords: [Design Patterns, Go, Java]
 ---
 
 从名字就能看出来，为了适配不同的使用条件，做兼容用。

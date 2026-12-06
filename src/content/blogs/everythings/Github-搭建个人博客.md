@@ -3,7 +3,7 @@ slug: use-github-build-personal-blog
 title: Github 搭建个人博客
 date: 2023-08-23 23:34:54
 authors: yuluo
-tags: [Blog, GitHub]
+tags: [Blog, GitHub, GitHub Pages, Hexo]
 keywords: [Blog, GitHub]
 ---
 

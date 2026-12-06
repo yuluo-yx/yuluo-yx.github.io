@@ -3,8 +3,8 @@ slug: ghostty-terminal
 title: Mac Ghostty Terminal 配置
 date: 2026-03-15 21:01:08
 authors: yuluo
-tags: [Ghostty, Mac]
-keywords: [Ghostty, Mac]
+tags: [Ghostty, macOS, Terminal]
+keywords: [Ghostty, macOS]
 image: /img/ghostty/icon.png
 ---
 

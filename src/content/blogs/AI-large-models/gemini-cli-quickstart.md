@@ -3,7 +3,7 @@ slug: gemini-cli-quickstart
 title: Gemini CLI QuickStart
 date: 2025-06-27 23:34:00
 authors: yuluo
-tags: [LLM, Gemini]
+tags: [LLM, Gemini, Gemini CLI, AI Coding]
 keywords: [LLM, Gemini]
 ---
 

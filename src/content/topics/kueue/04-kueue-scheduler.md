@@ -5,7 +5,7 @@ title: Kueue 调度器源码解析
 description: 解析 Kueue 调度器的内存队列、调度循环、快照、资源分配和状态更新机制。
 date: 2026-08-15
 authors: yuluo
-tags: [Kueue, Kubernetes, 云原生, 源码分析]
+tags: [Kueue, Kubernetes, Cloud Native, Source Code Analysis]
 keywords: [Kueue, Scheduler, Snapshot, FlavorAssigner, Preemption]
 ---
 

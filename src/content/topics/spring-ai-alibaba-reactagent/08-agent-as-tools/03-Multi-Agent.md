@@ -2,8 +2,8 @@
 title: 多智能体（Multi-agent）
 description: 了解如何在 Spring AI Alibaba 中实现 Multi-agent 协作，包括 Sequential、Parallel、Routing、Supervisor 模式及自定义 FlowAgent
 date: 2025-12-28
-tags: [Spring AI Alibaba, ReactAgent, Multi-agent, Sequential, Parallel, Routing, Supervisor]
-keywords: [Multi-agent, SequentialAgent, ParallelAgent, LlmRoutingAgent, SupervisorAgent, FlowAgent, Handoffs]
+tags: [Spring AI Alibaba, ReactAgent, Multi-Agent, Sequential, Parallel, Routing, Supervisor]
+keywords: [Multi-Agent, SequentialAgent, ParallelAgent, LlmRoutingAgent, SupervisorAgent, FlowAgent, Handoffs]
 ---
 
 # 多智能体（Multi-agent）

@@ -4,8 +4,8 @@ slug: /design-pattern/flyweight
 title: 11 享元模式（Flyweight Design Pattern）
 date: 2025-09-14 17:52:00
 authors: yuluo
-tags: ['Design-Pattern', Golang, Java]
-keywords: ['Design-Pattern', Golang, Java]
+tags: [Design Patterns, Go, Java]
+keywords: [Design Patterns, Go, Java]
 ---
 
 享元模式应用最广的就是池化技术。例如 String 常量池，数据库连接池等。

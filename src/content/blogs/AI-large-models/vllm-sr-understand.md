@@ -3,7 +3,7 @@ slug: vllm-sr-understand
 title: VSR 项目解析
 date: 2025-10-18 23:36:16
 authors: yuluo
-tags: [LLM, Gateway, Go]
+tags: [LLM, Gateway, Go, vLLM Semantic Router]
 keywords: [LLM, Gateway, Go]
 image: /img/ai/mom/3.png
 ---

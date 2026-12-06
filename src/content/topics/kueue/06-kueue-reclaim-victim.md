@@ -5,7 +5,7 @@ title: Kueue 抢占与 Victim 回收
 description: 解析 Kueue 抢占策略、候选 Workload 搜索、Victim 选择、驱逐执行与配额回收流程。
 date: 2026-09-01
 authors: yuluo
-tags: [Kueue, Kubernetes, 云原生, 源码分析]
+tags: [Kueue, Kubernetes, Cloud Native, Source Code Analysis]
 keywords: [Kueue, Preemption, Victim, Reclaim, FairSharing]
 ---
 

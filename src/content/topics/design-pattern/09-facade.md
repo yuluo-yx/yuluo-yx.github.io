@@ -4,8 +4,8 @@ slug: /design-pattern/facade
 title: 09 门面（外观）模式（Facade Design Pattern）
 date: 2025-09-14 17:52:00
 authors: yuluo
-tags: ['Design-Pattern', Golang, Java]
-keywords: ['Design-Pattern', Golang, Java]
+tags: [Design Patterns, Go, Java]
+keywords: [Design Patterns, Go, Java]
 ---
 
 假设你必须在代码中使用某个复杂的库或框架中的众多对象。 正常情况下， 你需要负责所有对象的初始化工作、 管理其依赖关系并按正确的顺序执行方法等。

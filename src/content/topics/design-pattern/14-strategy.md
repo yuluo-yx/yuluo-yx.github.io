@@ -4,8 +4,8 @@ slug: /design-pattern/strategy
 title: 14 策略模式（Stratery Method Design Pattern）
 date: 2025-09-14 17:52:00
 authors: yuluo
-tags: ['Design-Pattern', Golang, Java]
-keywords: ['Design-Pattern', Golang, Java]
+tags: [Design Patterns, Go, Java]
+keywords: [Design Patterns, Go, Java]
 ---
 
 策略模式是一种行为设计模式，使用时定义一系列算法，并将每种算法分别放入独立的类中，以使算法的对象能够相互替换。

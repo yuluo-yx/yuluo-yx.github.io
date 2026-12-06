@@ -5,7 +5,7 @@ title: Kueue 拓扑感知调度 TAS
 description: 解析 Kueue 拓扑感知调度的 API、节点容量缓存、拓扑分配算法、约束落地与故障恢复。
 date: 2026-09-01
 authors: yuluo
-tags: [Kueue, Kubernetes, 云原生, 源码分析]
+tags: [Kueue, Kubernetes, Cloud Native, Source Code Analysis]
 keywords: [Kueue, TAS, Topology, TopologyAssignment, PodSet]
 ---
 

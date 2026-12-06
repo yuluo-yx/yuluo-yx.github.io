@@ -4,8 +4,8 @@ slug: /ribbon-source
 title: Ribbon 负载均衡
 date: 2024-11-24 19:56:15
 authors: yuluo
-tags: [MicroService, Ribbon]
-keywords: [MicroService, Ribbon]
+tags: [Microservices, Ribbon]
+keywords: [Microservices, Ribbon]
 ---
 
 <!-- truncate -->

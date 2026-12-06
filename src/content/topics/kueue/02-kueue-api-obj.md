@@ -5,7 +5,7 @@ title: Kueue API 对象与作业流转
 description: 解析 Kueue 项目目录、核心 API 对象，以及作业从提交到准入的完整流转过程。
 date: 2026-08-15
 authors: yuluo
-tags: [Kueue, Kubernetes, 云原生, 源码分析]
+tags: [Kueue, Kubernetes, Cloud Native, Source Code Analysis]
 keywords: [Kueue, API, CRD, Workload, ClusterQueue, Job]
 ---
 

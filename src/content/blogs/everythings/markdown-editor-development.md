@@ -3,7 +3,7 @@ slug: markdown-editor-development
 title: Markdown 文本编辑器开发之路
 date: 2026-11-25 13:44:17
 authors: yuluo
-tags: [Markdown, Mory]
+tags: [Markdown, Mory, Desktop App]
 keywords: [Markdown, Mory, Typo, Desktop App]
 description: 记录 Markdown 文本编辑器从产品需求、技术选型到开发踩坑与性能优化的折腾过程。
 image: /img/markdown-editor-development/fdf44d648bf9b1fdb627839e.jpeg

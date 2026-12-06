@@ -3,8 +3,8 @@ slug: deepseek-tui
 title: DeepSeek-TUI 安装和配置
 date: 2026-05-10 11:17:15
 authors: yuluo
-tags: [Deepseek-TUI]
-keywords: [Deepseek-TUI]
+tags: [DeepSeek TUI, AI Coding, DeepSeek]
+keywords: [DeepSeek TUI]
 image: /img/ai/deepseek-tui/2.png
 ---
 

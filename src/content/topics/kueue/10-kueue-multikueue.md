@@ -5,7 +5,7 @@ title: Kueue MultiKueue 多集群调度
 description: 解析 MultiKueue 的管理集群与工作集群架构、远端连接、Workload 分发、状态同步与故障处理。
 date: 2026-09-01
 authors: yuluo
-tags: [Kueue, Kubernetes, 云原生, 源码分析]
+tags: [Kueue, Kubernetes, Cloud Native, Source Code Analysis]
 keywords: [Kueue, MultiKueue, MultiCluster, AdmissionCheck, Workload]
 ---
 

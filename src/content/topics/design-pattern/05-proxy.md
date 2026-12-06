@@ -4,8 +4,8 @@ slug: /design-pattern/proxy
 title: 05 代理（委托）模式（Proxy Design Pattern）
 date: 2025-07-20 17:52:00
 authors: yuluo
-tags: ['Design-Pattern', Golang, Java]
-keywords: ['Design-Pattern', Golang, Java]
+tags: [Design Patterns, Go, Java]
+keywords: [Design Patterns, Go, Java]
 ---
 
 代理模式：由于某些原因需要给原始对象提供一个代理以控制对该对象的访问。这时，访问对象不适合或者不能直接引用目标对象，代理对象作为访问对象和目标对象之间的中介。

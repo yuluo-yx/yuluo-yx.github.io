@@ -6,6 +6,7 @@ import {
   FiFolder,
   FiLink,
   FiUser,
+  FiCompass,
 } from 'react-icons/fi';
 
 export interface NavItem {
@@ -19,6 +20,7 @@ export const navItems: NavItem[] = [
   { name: 'Blogs', path: '/blogs', icon: FiFileText },
   { name: 'Projects', path: '/projects', icon: FiFolder },
   { name: 'Topics', path: '/topics', icon: FiBookOpen },
+  { name: 'Radar', path: '/radar', icon: FiCompass },
   { name: 'Gallery', path: '/gallery', icon: FiCamera },
   { name: 'Links', path: '/links', icon: FiLink },
 ];

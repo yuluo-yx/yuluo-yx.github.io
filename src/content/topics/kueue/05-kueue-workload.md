@@ -5,7 +5,7 @@ title: Kueue Workload 控制器与状态流转
 description: 解析 Kueue Workload 的数据模型、核心控制器、准入状态机、驱逐重排与生命周期管理。
 date: 2026-08-31
 authors: yuluo
-tags: [Kueue, Kubernetes, 云原生, 源码分析]
+tags: [Kueue, Kubernetes, Cloud Native, Source Code Analysis]
 keywords: [Kueue, Workload, WorkloadReconciler, Admission, Eviction]
 ---
 

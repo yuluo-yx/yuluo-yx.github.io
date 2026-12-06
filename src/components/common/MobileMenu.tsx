@@ -51,7 +51,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         <>
           {/* 遮罩 */}
           <motion.div
-            className="fixed inset-0 z-[90] bg-black/55 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-[90] bg-black/55 backdrop-blur-sm xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -60,7 +60,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
           {/* 菜单 */}
           <motion.div
-            className="fixed inset-y-0 right-0 z-[100] h-dvh min-h-screen w-72 max-w-[82vw] border-l border-gray-200 bg-white text-light-text shadow-2xl dark:border-gray-800 dark:bg-black dark:text-dark-text md:hidden"
+            className="fixed inset-y-0 right-0 z-[100] h-dvh min-h-screen w-72 max-w-[82vw] border-l border-gray-200 bg-white text-light-text shadow-2xl dark:border-gray-800 dark:bg-black dark:text-dark-text xl:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="移动端导航"
@@ -119,7 +119,7 @@ export function MobileMenuButton() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="md:hidden p-2 rounded-lg hover:bg-light-bg-secondary dark:hover:bg-dark-bg-secondary transition-colors"
+        className="xl:hidden p-2 rounded-lg hover:bg-light-bg-secondary dark:hover:bg-dark-bg-secondary transition-colors"
         aria-label="Open menu"
       >
         <FiMenu className="w-6 h-6" />

@@ -2,7 +2,7 @@
 title: 检索增强生成（RAG）
 description: 了解如何使用检索增强生成(RAG)技术为LLM提供外部知识，构建知识库，实现两步RAG和Agentic RAG
 date: 2025-12-28
-tags: [Spring AI Alibaba, ReactAgent, RAG, 检索增强生成, 知识库, 向量存储, Agentic RAG]
+tags: [Spring AI Alibaba, ReactAgent, RAG, Knowledge Base, Vector Store, Agentic RAG]
 keywords: [RAG, 检索增强生成, 知识库, 向量存储, 文档检索, Agentic RAG, 两步RAG, 语义搜索]
 ---
 

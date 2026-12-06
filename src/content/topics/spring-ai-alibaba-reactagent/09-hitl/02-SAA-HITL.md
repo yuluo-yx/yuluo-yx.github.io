@@ -2,7 +2,7 @@
 title: 人工介入（Human-in-the-Loop）实战
 description: 学习如何使用人工介入 Hook 为 Agent 工具调用添加人工监督，支持批准、编辑和拒绝操作
 date: 2025-12-28
-tags: [Spring AI Alibaba, ReactAgent, HITL, Human-in-the-Loop, ToolConfig, InterruptionMetadata]
+tags: [Spring AI Alibaba, ReactAgent, HITL, ToolConfig, InterruptionMetadata]
 keywords: [人工介入, HITL, Human-in-the-Loop, Agent监督, 工具审批, 中断恢复, Hook, 人工审批]
 ---
 

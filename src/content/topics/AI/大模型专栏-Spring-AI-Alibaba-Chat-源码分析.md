@@ -4,8 +4,8 @@ slug: /LLMs-AI-Spring-AI-Alibaba-chat-source
 title: 大模型专栏--Spring AI Alibaba Chat 源码分析
 date: 2024-12-08 21:24:56
 authors: yuluo
-tags: [AI, Spring AI Alibabe, chat]
-keywords: [AI, Spring AI Aliabab, chat source]
+tags: [AI, Spring AI Alibaba, Chat]
+keywords: [AI, Spring AI Alibaba, Chat Source]
 ---
 
 <!-- truncate -->

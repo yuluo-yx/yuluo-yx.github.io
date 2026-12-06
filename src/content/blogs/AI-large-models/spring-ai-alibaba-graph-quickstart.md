@@ -3,7 +3,7 @@ slug: spring-ai-alibaba-graph-quickstart
 title: spring ai alibaba graph quickstart
 date: 2025-06-14 23:40:21
 authors: yuluo
-tags: [LLM, Spring AI Alibaba, Java]
+tags: [LLM, Spring AI Alibaba, Java, Graph]
 keywords: [LLM, Spring AI Alibaba, Java]
 ---
 

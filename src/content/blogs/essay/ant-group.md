@@ -3,7 +3,7 @@ slug: ant-group
 title: 第一份工作回忆录
 date: 2026-08-24 23:37:47
 authors: yuluo
-tags: [Blog]
+tags: [Blog, Personal, Career]
 keywords: [Blog]
 ---
 

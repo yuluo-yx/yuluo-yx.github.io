@@ -3,7 +3,7 @@ slug: mac-mini
 title: Mac Mini 入手后续
 date: 2025-08-22 23:34:54
 authors: yuluo
-tags: [Blog]
+tags: [Blog, Mac mini, macOS]
 keywords: [Blog]
 ---
 

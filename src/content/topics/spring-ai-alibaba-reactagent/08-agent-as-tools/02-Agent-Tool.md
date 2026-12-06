@@ -2,8 +2,8 @@
 title: 智能体作为工具（Agent Tool）
 description: 了解如何在 Spring AI Alibaba 中实现 Multi-agent 协作，包括工具调用和交接模式
 date: 2025-12-28
-tags: [Spring AI Alibaba, ReactAgent, Multi-agent, Agent Tool, Tool Calling]
-keywords: [Multi-agent, Multi-Agent, 工具调用, Tool Calling, Handoffs, Agent协作, 子Agent]
+tags: [Spring AI Alibaba, ReactAgent, Multi-Agent, Agent Tool, Tool Calling]
+keywords: [Multi-Agent, 工具调用, Tool Calling, Handoffs, Agent协作, 子Agent]
 ---
 
 # 智能体作为工具（Agent Tool）

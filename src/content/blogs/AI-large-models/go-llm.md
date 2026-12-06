@@ -3,7 +3,7 @@ slug: go-llm
 title: Go LLM 开发
 date: 2026-01-15 21:01:08
 authors: yuluo
-tags: [LLM, GO]
+tags: [LLM, Go]
 keywords: [LLM, Go]
 ---
 

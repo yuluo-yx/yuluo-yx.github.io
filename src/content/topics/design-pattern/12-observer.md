@@ -4,8 +4,8 @@ slug: /design-pattern/observer
 title: 12 观察者模式（Observer Design Pattern）
 date: 2025-09-14 17:52:00
 authors: yuluo
-tags: ['Design-Pattern', Golang, Java]
-keywords: ['Design-Pattern', Golang, Java]
+tags: [Design Patterns, Go, Java]
+keywords: [Design Patterns, Go, Java]
 ---
 
 观察者模式定义对象间的一种一对多依赖关系，当一个对象状态发生改变时，相关依赖对象得到通知并自动更新，因此又叫做发布-订阅模式。

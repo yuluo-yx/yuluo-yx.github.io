@@ -5,7 +5,7 @@ title: Kueue JobFramework 适配层
 description: 解析 Kueue JobFramework 如何将异构作业转换为 Workload，并通过统一调和循环接入调度体系。
 date: 2026-08-15
 authors: yuluo
-tags: [Kueue, Kubernetes, 云原生, 源码分析]
+tags: [Kueue, Kubernetes, Cloud Native, Source Code Analysis]
 keywords: [Kueue, JobFramework, Workload, GenericJob, ComposableJob]
 ---
 

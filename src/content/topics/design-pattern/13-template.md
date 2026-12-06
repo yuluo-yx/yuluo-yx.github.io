@@ -4,8 +4,8 @@ slug: /design-pattern/template
 title: 13 模版方法设计模式（Template Method Design Pattern）
 date: 2025-09-14 17:52:00
 authors: yuluo
-tags: ['Design-Pattern', Golang, Java]
-keywords: ['Design-Pattern', Golang, Java]
+tags: [Design Patterns, Go, Java]
+keywords: [Design Patterns, Go, Java]
 ---
 
 模板方法模式是一种行为设计模式。在父类中定义了一个算法的框架，允许子类在不修改结构的情况下重写算法的某些特定步骤。

@@ -3,7 +3,7 @@ slug: codex
 title: Codex 安装和配置
 date: 2026-03-22 23:34:54
 authors: yuluo
-tags: [Codex]
+tags: [Codex, AI Coding]
 keywords: [Codex]
 ---
 

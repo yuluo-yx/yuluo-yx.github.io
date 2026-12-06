@@ -5,6 +5,8 @@ import { FiArrowLeft, FiCalendar, FiBookOpen, FiClock, FiTag } from 'react-icons
 import MarkdownRenderer from '../components/blog/MarkdownRenderer';
 import TableOfContents from '../components/blog/TableOfContents';
 import ReadingProgress from '../components/blog/ReadingProgress';
+import KnowledgeGraphEntry from '../components/blog/KnowledgeGraphEntry';
+import Backlinks from '../components/blog/Backlinks';
 import Comments from '../components/common/Comments';
 import ShareButton from '../components/common/ShareButton';
 import { 
@@ -92,6 +94,7 @@ const TopicDetail = () => {
       >
         {/* 阅读进度条 */}
         <ReadingProgress />
+        <KnowledgeGraphEntry key={currentArticle.slug} currentId={`topic-post:${currentArticle.slug}`} />
 
         {/* 返回按钮 */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
@@ -166,6 +169,8 @@ const TopicDetail = () => {
               <MarkdownRenderer content={currentArticle.content || ''} />
             </div>
           </div>
+
+          <Backlinks currentId={`topic-post:${currentArticle.slug}`} />
 
           {/* 文章导航 */}
           <nav className="mt-16 pt-8 border-t border-light-border dark:border-dark-border">

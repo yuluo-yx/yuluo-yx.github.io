@@ -3,7 +3,7 @@ slug: 2025-year-summary
 title: 2025 年终总结
 date: 2026-02-03 20:12:00
 authors: yuluo
-tags: [Blog]
+tags: [Blog, Personal, Year in Review]
 keywords: [Blog]
 image: /img/summary/2025-summary.jpg
 ---

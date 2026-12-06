@@ -3,8 +3,8 @@ slug: fish
 title: Fish 配置
 date: 2026-04-12 00:17:32
 authors: yuluo
-tags: [Fish]
-keywords: [Fish]
+tags: [fish, Shell, macOS]
+keywords: [fish]
 image: /img/fish/6.png
 
 ---

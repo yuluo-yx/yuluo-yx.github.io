@@ -3,7 +3,7 @@ slug: spring-ai-alibaba-nacos-prompt
 title: Spring AI Alibaba 动态 Prompt 最佳实践
 date: 2025-06-05 23:00:00
 authors: yuluo
-tags: [LLM, Spring AI Alibaba, Java]
+tags: [LLM, Spring AI Alibaba, Java, Nacos, Prompt]
 keywords: [LLM, Spring AI Alibaba, Java, Spring Cloud Alibaba]
 ---
 

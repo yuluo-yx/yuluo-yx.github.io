@@ -5,7 +5,7 @@ title: Kueue Cohort 层级配额与公平共享
 description: 解析 Kueue Cohort 的层级模型、配额借贷、资源传播、公平共享与跨队列抢占机制。
 date: 2026-09-01
 authors: yuluo
-tags: [Kueue, Kubernetes, 云原生, 源码分析]
+tags: [Kueue, Kubernetes, Cloud Native, Source Code Analysis]
 keywords: [Kueue, Cohort, ClusterQueue, Quota, FairSharing]
 ---
 

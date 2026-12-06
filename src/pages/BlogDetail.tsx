@@ -5,6 +5,8 @@ import { FiArrowLeft, FiCalendar, FiClock, FiTag, FiChevronLeft, FiChevronRight 
 import MarkdownRenderer from '../components/blog/MarkdownRenderer';
 import TableOfContents from '../components/blog/TableOfContents';
 import ReadingProgress from '../components/blog/ReadingProgress';
+import KnowledgeGraphEntry from '../components/blog/KnowledgeGraphEntry';
+import Backlinks from '../components/blog/Backlinks';
 import Comments from '../components/common/Comments';
 import ShareButton from '../components/common/ShareButton';
 import { loadAllBlogs } from '../utils/blogLoader';
@@ -64,6 +66,7 @@ const BlogDetail = () => {
     >
       {/* 阅读进度条 */}
       <ReadingProgress />
+      <KnowledgeGraphEntry key={post.slug} currentId={`post:${post.slug}`} />
 
       {/* 返回按钮 */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
@@ -134,6 +137,8 @@ const BlogDetail = () => {
             <MarkdownRenderer content={post.content} />
           </div>
         </div>
+
+        <Backlinks currentId={`post:${post.slug}`} />
 
         {/* 文章底部 */}
         <footer className="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800">

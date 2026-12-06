@@ -3,7 +3,7 @@ slug: blog-update
 title: Blog V3 升级记录
 date: 2026-01-07 22:25:06
 authors: yuluo
-tags: [Blog, AI]
+tags: [Blog, AI, AI Coding, Vite, GitHub Pages]
 keywords: [Blog, AI]
 image: /img/project/blogv3-1.png
 ---

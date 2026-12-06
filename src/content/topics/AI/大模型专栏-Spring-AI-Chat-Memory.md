@@ -4,8 +4,8 @@ slug: /LLMs-AI-Spring-AI-Alibaba-chat-memory-source
 title: 大模型专栏--Spring AI Chat Memory 源码分析
 date: 2024-12-09 22:55:22
 authors: yuluo
-tags: [AI, Spring AI Alibaba, chat memory]
-keywords: [AI, Spring AI Aliababa, chat memory]
+tags: [AI, Spring AI Alibaba, Chat Memory]
+keywords: [AI, Spring AI Alibaba, Chat Memory]
 ---
 
 <!-- truncate -->

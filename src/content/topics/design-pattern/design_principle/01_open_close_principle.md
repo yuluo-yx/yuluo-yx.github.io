@@ -4,8 +4,8 @@ slug: /design-pattern/principle/open-close
 title: 1. 开放封闭原则（Open Close Principle）
 date: 2025-09-14 17:52:00
 authors: yuluo
-tags: ['Design-Pattern', 'Design-Principle']
-keywords: ['Design-Pattern', 'Design-Principle']
+tags: [Design Patterns, Design Principles]
+keywords: [Design Patterns, Design Principles]
 ---
 
 开闭原则的定义是：一个软件实体：类 or 模块 or 函数等应该对扩展开放，对修改关闭。简而言之就是**不允许修改**。

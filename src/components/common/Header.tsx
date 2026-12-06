@@ -23,7 +23,7 @@ export default function Header() {
           </Link>
 
           {/* Navigation Items */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden xl:flex items-center gap-2 2xl:gap-5">
             {navItems.map(item => {
               const Icon = item.icon;
               const isActive = location.pathname === item.path;

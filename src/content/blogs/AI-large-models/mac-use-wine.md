@@ -3,8 +3,8 @@ slug: wine-for-mac
 title: Mac Mini 用 Wine 运行 Windows 经典游戏
 date: 2026-01-31 21:01:08
 authors: yuluo
-tags: [Wine, Mac]
-keywords: [Wine, Mac]
+tags: [Wine, macOS]
+keywords: [Wine, macOS]
 image: /img/wine/3.png
 ---
 

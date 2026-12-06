@@ -4,8 +4,8 @@ slug: /design-pattern/composite
 title: 10 组合模式（Composite Design Pattern）
 date: 2025-09-14 17:52:00
 authors: yuluo
-tags: ['Design-Pattern', Golang, Java]
-keywords: ['Design-Pattern', Golang, Java]
+tags: [Design Patterns, Go, Java]
+keywords: [Design Patterns, Go, Java]
 ---
 
 组合模式也称为树形、对象树、Object Tree、Composite 模式。将一组对象组织成树形结构，表示 “部分-整体” 的结构层次。

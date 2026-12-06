@@ -3,8 +3,8 @@ slug: opensource-git-operation-record
 title: 开源 Git 操作
 date: 2026-05-21 22:25:06
 authors: yuluo
-tags: [Github. Git]
-keywords: [Github, Git]
+tags: [GitHub, Git]
+keywords: [GitHub, Git]
 ---
 
 <!-- truncate -->

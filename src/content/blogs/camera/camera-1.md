@@ -3,7 +3,7 @@ slug: camera-1
 title: 关于相机与摄影～
 date: 2026-03-21 22:34:07
 authors: yuluo
-tags: [Camera]
+tags: [Camera, Photography]
 keywords: [Camera]
 ---
 

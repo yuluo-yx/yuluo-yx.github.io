@@ -3,7 +3,7 @@ slug: 2023-year-summary
 title: 2023 总结
 date: 2024-02-03 21:39:54
 authors: yuluo
-tags: [Blog]
+tags: [Blog, Personal, Year in Review]
 keywords: [Blog]
 image: /img/summary/2023-summary.jpg
 ---

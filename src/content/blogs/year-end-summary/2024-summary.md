@@ -3,7 +3,7 @@ slug: 2024-year-summary
 title: 2024 年终总结
 date: 2025-02-03 20:12:00
 authors: yuluo
-tags: [Blog]
+tags: [Blog, Personal, Year in Review]
 keywords: [Blog]
 image: /img/summary/2024-summary-2.jpg
 ---

@@ -3,8 +3,8 @@ slug: mac-input-config
 title: 【鼠鬚管】输入法配置
 date: 2026-12-06 12:22:39
 authors: yuluo
-tags: [Input]
-keywords: [鼠鬚管， Input]
+tags: [Input, Rime, Squirrel, macOS]
+keywords: [鼠鬚管, Input]
 ---
 
 <!-- truncate -->

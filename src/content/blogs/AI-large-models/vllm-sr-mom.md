@@ -3,7 +3,7 @@ slug: vllm-sr-mom
 title: Vllm Semantic-router MoM 架构
 date: 2025-10-15 23:09:44
 authors: yuluo
-tags: [LLM, Gateway]
+tags: [LLM, Gateway, vLLM Semantic Router]
 keywords: [LLM, Gateway]
 image: /img/ai/mom/2.png
 ---
