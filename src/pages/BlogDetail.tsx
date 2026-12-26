@@ -57,7 +57,7 @@ const BlogDetail = () => {
   const nextPost = currentIndex < allBlogPosts.length - 1 ? allBlogPosts[currentIndex + 1] : null;
 
   return (
-    <motion.div
+    <motion.article
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
@@ -68,21 +68,37 @@ const BlogDetail = () => {
       <ReadingProgress />
       <KnowledgeGraphEntry key={post.slug} currentId={`post:${post.slug}`} />
 
-      {/* 返回按钮 */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <Link
-          to="/blogs"
-          className="inline-flex items-center gap-2 text-light-secondary dark:text-dark-secondary hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-        >
-          <FiArrowLeft />
-          <span>返回博客列表</span>
-        </Link>
-      </div>
+      <header className="relative isolate">
+        {post.coverImage && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+            style={{ maskImage: 'radial-gradient(ellipse 78% 82% at 65% 18%, black 35%, transparent)' }}
+          >
+            {/* 深色模式下反转明暗并校正色相，避免白底图形成大块灰色。 */}
+            <img
+              key={post.coverImage}
+              src={post.coverImage}
+              alt=""
+              decoding="async"
+              className="h-full w-full scale-110 object-cover object-[center_60%] opacity-45 blur-[10px] saturate-200 sm:origin-left sm:scale-125 sm:opacity-65 dark:hue-rotate-180 dark:invert-[.9] dark:sm:opacity-60"
+              onError={(event) => {
+                event.currentTarget.hidden = true;
+              }}
+            />
+          </div>
+        )}
 
-      {/* 文章头部 */}
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <header className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+          <Link
+            to="/blogs"
+            className="inline-flex items-center gap-2 text-light-secondary dark:text-dark-secondary hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+          >
+            <FiArrowLeft />
+            <span>返回博客列表</span>
+          </Link>
+
+          <h1 className="text-4xl md:text-5xl font-bold mt-12 mb-6 leading-tight">
             {post.title}
           </h1>
 
@@ -119,10 +135,12 @@ const BlogDetail = () => {
               ))}
             </div>
 
-            <ShareButton className="self-start sm:ml-auto" />
+            <ShareButton className="self-start sm:ml-auto dark:bg-dark-bg-secondary/80" />
           </div>
-        </header>
+        </div>
+      </header>
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         {/* 文章内容区域 */}
         <div className="lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-12">
           {/* 侧边栏 - 目录（桌面端，左侧） */}
@@ -182,8 +200,8 @@ const BlogDetail = () => {
         <div className="max-w-4xl mx-auto px-6 pb-16">
           <Comments />
         </div>
-      </article>
-    </motion.div>
+      </div>
+    </motion.article>
   );
 };
 
