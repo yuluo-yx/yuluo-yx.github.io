@@ -50,7 +50,7 @@ TLS Terminate → 用 Secret demo-tls 里的证书解密
 
 ### 2.1 
 
-- 不能更改 namesapce；
+- 不能更改 namespace；
 
 - envoyproxy/envoy:distroless eg 的数据面要在监听到 Gateway 对象实例时才会由 eg 控制面拉起。
 
@@ -75,7 +75,7 @@ kubernetes:
 
 ```Shell
 kp get po -n envoy-gateway-system    
-                                 
+
 NAME                                                              READY   STATUS    RESTARTS   AGE
 envoy-envoy-gateway-system-envoy-proxy-d7a43525-6b9d5bd96ffdzst   2/2     Running   0          150m
 envoy-gateway-66b8cfcdc5-lkhdg                                    1/1     Running   0          166m
