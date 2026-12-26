@@ -277,3 +277,41 @@ spec:
         type: PathPrefix
         value: /
 ```
+
+## 5. CRD
+
+![EG CRDs](/img/cloud-native/eg-crd.png)
+
+### 5.1 流量控制
+
+#### 5.1.1 ClientTrafficPolicy
+
+控制客户端 → Envoy 之间的连接行为，作用在 Gateway 监听器上。
+
+#### 5.1.2 BackendTrafficPolicy
+
+控制 Envoy → 后端服务 之间的流量行为，作用在路由或网关上。
+
+### 5.2 安全控制
+
+#### 5.2.1 SecurityPolicy
+
+认证与授权，定义请求级别的认证和授权规则。
+
+#### 5.2.2 BackendTLSPolicy
+
+后端 TLS，配置 Envoy → 后端 之间的 TLS 加密连接。
+
+### 5.3 扩展与定制 Envoy
+
+#### 5.3.1 EnvoyExtensionPolicy 
+
+插件扩展，配置 Wasm 插件和外部处理（ext_proc）。
+
+#### 5.3.2 EnvoyPatchPolicy
+
+xDS 底层补丁，通过 JSON Patch 直接修改 Envoy 生成的 xDS 配置。
+
+#### 5.3.3 HTTPRouteFilter
+
+路由级请求处理，对单条 HTTPRoute 规则进行额外的请求/响应处理。 
