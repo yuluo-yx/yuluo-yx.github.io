@@ -5,12 +5,15 @@ import remarkDirective from 'remark-directive';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeRaw from 'rehype-raw';
 import CodeBlock from './CodeBlock';
+import MarkdownImage from './MarkdownImage';
 import MermaidDiagram from './MermaidDiagram';
 import SmartLink from './SmartLink';
 import { visit } from 'unist-util-visit';
 import type { Root } from 'mdast';
 import { generateHeadingSlug } from '../../utils/markdownHeading';
 import 'highlight.js/styles/atom-one-dark.css';
+
+const InsideLink = React.createContext(false);
 
 interface MarkdownRendererProps {
   content: string;
@@ -93,22 +96,9 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         remarkPlugins={[remarkGfm, remarkDirective, remarkContainerDirective]}
         rehypePlugins={[rehypeRaw, rehypeHighlight]}
         components={{
-          // Custom image with better spacing and styling
-          img: ({ src, alt }) => (
-            <div className="my-8 flex flex-col items-center">
-              <img
-                src={src}
-                alt={alt || ''}
-                className="rounded-lg shadow-lg max-w-full h-auto"
-                loading="lazy"
-              />
-              {alt && (
-                <span className="text-sm text-gray-500 dark:text-gray-400 mt-2 italic">
-                  {alt}
-                </span>
-              )}
-            </div>
-          ),
+          img: function Image({ src, alt, title }) {
+            return <MarkdownImage src={src} alt={alt} title={title} linked={React.useContext(InsideLink)} />;
+          },
           // Custom heading with anchor links
           h1: ({ children }) => {
             const id = generateSlug(children);
@@ -193,9 +183,9 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
           pre: ({ children }) => <>{children}</>,
           // Custom links
           a: ({ href, children }) => (
-            <SmartLink href={href}>
-              {children}
-            </SmartLink>
+            <InsideLink value={true}>
+              <SmartLink href={href}>{children}</SmartLink>
+            </InsideLink>
           ),
           // Custom blockquote
           blockquote: ({ children }) => (
