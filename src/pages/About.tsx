@@ -170,20 +170,17 @@ export default function About() {
         </div>
       </section>
 
-      {/* Timeline Section - Compact */}
-      <section className="container mx-auto px-6 py-12">
+      <section className="mx-auto max-w-screen-2xl px-6 py-12">
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">
+          <h2 className="text-center text-2xl font-bold md:text-3xl">
             我的开源之旅
           </h2>
-          <div className="w-full">
-            <Timeline items={timelineData} />
-          </div>
+          <Timeline items={timelineData} />
         </motion.div>
       </section>
       </div>
