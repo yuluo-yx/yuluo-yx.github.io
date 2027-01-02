@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { memo, useMemo } from 'react';
+import { layoutTimeline } from '../../utils/timeline';
 
 interface TimelineItem {
   year: string;
@@ -13,38 +14,11 @@ interface TimelineProps {
   items: TimelineItem[];
 }
 
+// Each side uses all four levels before repeating, leaving room for two-line titles.
+const stemLevels = [1, 3, 3, 1, 0, 2, 2, 0];
+
 function Timeline({ items }: TimelineProps) {
-  // Parse dates and calculate positions
-  const timelineData = useMemo(() => {
-    const dates = items.map(item => new Date(item.year));
-    const minDate = new Date(Math.min(...dates.map(d => d.getTime())));
-    const maxDate = new Date(Math.max(...dates.map(d => d.getTime())));
-    
-    // Generate month markers
-    const months: Date[] = [];
-    const current = new Date(minDate);
-    current.setDate(1);
-    
-    while (current <= maxDate) {
-      months.push(new Date(current));
-      current.setMonth(current.getMonth() + 1);
-    }
-    
-    const totalDuration = Math.max(1, maxDate.getTime() - minDate.getTime());
-    
-    return {
-      items: items.map((item, index) => ({
-        ...item,
-        date: dates[index],
-        position: ((dates[index].getTime() - minDate.getTime()) / totalDuration) * 100,
-      })),
-      months: months.map(month => ({
-        date: month,
-        position: ((month.getTime() - minDate.getTime()) / totalDuration) * 100,
-        label: month.toLocaleDateString('zh-CN', { year: 'numeric', month: 'short' }),
-      })),
-    };
-  }, [items]);
+  const { events, months } = useMemo(() => layoutTimeline(items), [items]);
 
   return (
     <div className="relative mt-8 md:mt-12">
@@ -53,7 +27,7 @@ function Timeline({ items }: TimelineProps) {
         <div className="relative pl-5">
           <div className="absolute left-2 top-2 bottom-2 w-px bg-primary/40" />
           <div className="space-y-4">
-            {timelineData.items.map((item, index) => (
+            {items.map((item, index) => (
               <motion.article
                 key={`${item.year}-${item.title}`}
                 className="relative rounded-lg border border-gray-200 bg-white/95 p-4 shadow-sm dark:border-gray-800 dark:bg-black/95"
@@ -83,78 +57,63 @@ function Timeline({ items }: TimelineProps) {
         </div>
       </div>
 
-      <div className="relative mb-24 hidden px-4 py-8 md:block">
-        <div className="relative h-48">
-        {/* Horizontal Line */}
-        <div className="absolute left-0 right-0 bottom-12 h-0.5 bg-primary" />
-
-        {/* Month Markers */}
-        {timelineData.months.map(month => (
+      {/* Keep the last milestone clear of the floating scroll button. */}
+      <div className="relative ml-10 mr-28 hidden h-[432px] md:block lg:ml-28">
+        <div className="absolute inset-x-0 top-1/2 h-0.5 bg-primary" />
+        {months.map((month, index) => (
           <div
-            key={month.date.getTime()}
-            className="absolute bottom-12"
+            key={month.label}
+            className={`absolute top-1/2 ${index % 2 && index < months.length - 1 ? 'hidden xl:block' : ''}`}
             style={{ left: `${month.position}%` }}
           >
-            {/* Tick mark */}
-            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0.5 h-3 bg-primary/50" />
-            {/* Month label - tilted */}
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 whitespace-nowrap">
-              <span className="text-xs text-light-text-secondary dark:text-dark-text-secondary inline-block transform -rotate-45 origin-center">
-                {month.label}
-              </span>
-            </div>
+            <div className="absolute -top-1 h-3 w-0.5 bg-primary/50" />
+            <span className="absolute top-3 z-10 -translate-x-1/2 whitespace-nowrap bg-light-bg text-xs tabular-nums text-light-text-secondary dark:bg-dark-bg dark:text-dark-text-secondary">
+              {month.label}
+            </span>
           </div>
         ))}
 
-        {/* Timeline Events */}
-        {timelineData.items.map((item, index) => {
+        {events.map((item, index) => {
           const isAbove = index % 2 === 0;
-          const lineHeight = 60 + (index % 3) * 30; // 更长的层次不齐高度
-          
+          // Shift nearby labels together so the stagger follows the axis without forming rigid rows.
+          const offset = Math.round(9 * Math.sin(4 * Math.PI * item.position / 100));
+          const level = stemLevels[index % stemLevels.length];
+          const lineHeight = level * 46 + (isAbove ? 36 + offset : 44 - offset);
+          const align = item.position < 15 ? 'left-0' : item.position > 85 ? 'right-0' : '-translate-x-1/2';
+          const delay = Math.min(index * 0.03, 0.6);
           return (
             <motion.div
               key={`${item.year}-${item.title}`}
-              className="absolute bottom-12 group cursor-pointer"
+              className="group absolute top-1/2 focus-within:z-30 hover:z-30"
               style={{ left: `${item.position}%` }}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.5, delay }}
             >
-              {/* Tooltip Card - Shows on hover */}
-              <div className={`absolute ${isAbove ? 'bottom-full mb-4' : 'top-full mt-4'} left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none z-20`}>
-                <div className="bg-light-bg-secondary dark:bg-dark-bg-secondary rounded-lg p-3 shadow-xl border border-gray-200 dark:border-gray-800 w-56">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-xs font-bold text-primary">
-                      {item.year}
-                    </span>
-                  </div>
-                  <p className="text-xs text-light-text-secondary dark:text-dark-text-secondary">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-
-              {/* Vertical Line - 上下交错 */}
               <motion.div
-                className={`absolute left-1/2 -translate-x-1/2 w-0.5 bg-primary group-hover:bg-primary/80 transition-colors ${isAbove ? 'bottom-0' : 'top-0'}`}
+                className={`absolute w-0.5 bg-primary ${isAbove ? 'bottom-0' : 'top-0'}`}
                 initial={{ height: 0 }}
-                whileInView={{ height: `${lineHeight}px` }}
+                whileInView={{ height: lineHeight }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 + 0.2 }}
+                transition={{ duration: 0.5, delay: delay + 0.2 }}
               />
-
-              {/* Event Title at the end of line */}
-              <div className={`absolute left-1/2 -translate-x-1/2 text-center w-max max-w-[100px] ${isAbove ? 'bottom-full mb-1' : 'top-full mt-1'}`}
-                   style={{ [isAbove ? 'bottom' : 'top']: `${lineHeight}px` }}>
-                <p className="text-xs font-bold text-light-text dark:text-dark-text group-hover:text-primary transition-colors">
-                  {item.title}
+              <div
+                tabIndex={0}
+                className="absolute z-10 w-max max-w-[88px] -translate-x-1/2 cursor-help bg-light-bg py-0.5 text-center text-xs font-bold leading-[14px] group-hover:text-primary dark:bg-dark-bg lg:max-w-[108px]"
+                style={{ [isAbove ? 'bottom' : 'top']: lineHeight }}
+              >
+                {item.title}
+              </div>
+              <div className={`pointer-events-none absolute z-20 w-56 rounded-lg border border-gray-200 bg-light-bg-secondary p-3 text-xs opacity-0 shadow-xl transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 dark:border-gray-800 dark:bg-dark-bg-secondary ${align} ${isAbove ? 'top-4' : 'bottom-4'}`}>
+                <time className="font-bold text-primary">{item.year}</time>
+                <p className="mt-2 break-words text-light-text-secondary dark:text-dark-text-secondary">
+                  {item.description}
                 </p>
               </div>
             </motion.div>
           );
         })}
-        </div>
       </div>
     </div>
   );
